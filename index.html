@@ -185,7 +185,8 @@ a,button,label.btn{-webkit-tap-highlight-color:transparent;touch-action:manipula
   setTimeout(()=>{scene.classList.add('out');setTimeout(reveal,450)},still?350:1500);
  };
  seal.addEventListener('click',()=>{if(ready)openEnvelope()});
- const fromHash=decodeURIComponent(location.hash.slice(1));
+ let fromHash=location.hash.slice(1);
+ try{fromHash=decodeURIComponent(fromHash)}catch(e){} // ucięty link: surowa końcówka pokaże „Ten kod nie pasuje”
  if(fromHash)history.replaceState(null,'',location.pathname+location.search);
  let saved='';try{saved=localStorage.getItem('k')||''}catch(e){}
  if(fromHash){
